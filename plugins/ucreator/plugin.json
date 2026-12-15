@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ucreator",
+  "version": "0.5.1",
+  "description": "Generate media directly, work on a UCreator canvas, or delegate to UCreator Agent.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UCreator",
+        "shortDescription": "Create with UCreator",
+        "longDescription": "Generate images, videos, and audio directly in Codex with UCreator. Use attached references or assets from your workspace, and get links to finished media in the chat. Open a UCreator canvas to edit nodes, compare media models, or export a timeline. Your conversation keeps its generation mode until you switch. Ask Codex to delegate a creative brief to UCreator Agent when you want it to handle the work and bring back its questions and results.",
+        "category": "Creativity",
+        "developerName": "xiaosuai",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "Generate a 5-second vertical video from my attached product photo. Keep the logo intact and send the finished video link.",
+          "Open my Coffee Launch canvas. Use the same reference image to compare two video models on separate nodes.",
+          "Ask UCreator Agent to make a storyboard and a short video from this brief. Bring its questions back here."
+        ]
+      }
+    }
+  }
+}
