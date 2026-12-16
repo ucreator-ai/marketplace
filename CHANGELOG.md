@@ -2,6 +2,25 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.6.2 — 2026-12-16
+
+### Added
+
+- Create a UCreator canvas from Codex and use it for the rest of the project.
+- Edit local footage or original media from UCreator. Trim and join clips, mix audio, add captions, and check the finished cut.
+- Keep a local copy and return the finished file to the active canvas as a new node. Ask for local delivery only to skip the upload.
+
+### Changed
+
+- Carry approved wording, settings, and references through revisions. Creative checks also apply when you skip specialist skills.
+- Use connected audio as a reference on supported video models.
+- Check the finished video's duration independently of its audio track.
+
+### Fixed
+
+- Identify which attachments failed in a batch and distinguish rejected uploads from temporary failures and transfers that need verification.
+- Check the original delivery before retrying an interrupted canvas upload to avoid duplicate nodes.
+
 ## 0.5.1 — 2026-12-15
 
 First release in this marketplace. The changes below are relative to UCreator for Codex 0.4.0.
