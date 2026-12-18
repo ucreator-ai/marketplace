@@ -1,16 +1,26 @@
 ---
 name: ucreator-connection
-description: Use for UCreator workspace, canvas, asset, and creation requests in Codex, including first-time connection and recovery when UCreator requires sign-in.
+description: Use for UCreator workspace, canvas, asset and creation requests, including tool discovery, sign-in and recovery.
 ---
 
 # Connect UCreator in Codex
 
-Use the installed UCreator tools when available. If Codex reports that UCreator needs authentication, start the connection flow during the current request. If a login is already in progress, use its live link when Codex supplies it. Keep one login attempt active at a time.
+Resolve workspace names with `list_creation_workspaces` before dependent calls. Reuse the verified UUID as `workspaceId` until switching workspaces.
 
-If Codex supplies a live authorization URL for this connection, use it. Otherwise, when the local shell can run the Codex CLI with this same profile, use `codex mcp get creation --json` to verify that `creation` is the installed UCreator connection for the requested environment. Run `codex mcp login creation` in a shell session that can return output while the command is still running and wait for the authorization URL printed by Codex. Use the normal browser mode and keep the callback listener running. A shell without access to the current Codex profile or without live output cannot provide this flow.
+## Verify tool access
 
-As soon as the URL is available, post a clickable Markdown link labeled **Open UCreator sign-in and authorization**, translated to the user's language, in a user-visible chat update before waiting for the callback. Use the exact HTTPS authorization URL from the active login, on the API origin of the installed UCreator connection and at `/mcp/oauth/authorize`. The same link opens sign-in first for signed-out users and the authorization page for signed-in users. Share it only in the current private conversation. Keep the browser callback, authorization code, tokens, and credentials out of chat. If the attempt ends before authorization, start a new attempt when needed and use its new link.
+Check the current UCreator connection for the requested environment. Use Codex tool discovery when available to check the exact name. Never probe with a write. If still missing, report the tool as unavailable in this session, preserve the requested mode and suggest **Codex Settings → Plugins → MCP → creation**. Missing tools alone do not indicate denied access or expired authorization.
 
-If the live URL is unavailable, the CLI cannot run in the current session, or the conversation is shared, guide the user to **Codex Settings → Plugins → MCP → creation → Authenticate** in their language. Use the installed connection for the requested environment. When the tools are missing and the reason is unclear, say the connection is unavailable and direct the user to check it there. Report known network and workspace permission errors as such.
+Handle approvals normally. Correct invalid arguments. Distinguish permission errors from network failures. Check uncertain submissions before retrying. Start sign-in immediately on an authentication challenge or explicit login request only.
+
+## Sign in
+
+If a login is already in progress, use its live link when Codex supplies it. Keep one login attempt active at a time.
+
+Prefer **Codex Settings → Plugins → MCP → creation → Authenticate** in the requested environment. Use the host's active sign-in link when available. If the browser did not open, point to that link before waiting for the callback. Do not claim a browser opened without confirmation. Never put callback URLs, codes, credentials or tokens in chat or logs.
+
+If the browser times out on 127.0.0.1 or localhost, stop the previous attempt. A sandbox listener may be unreachable from the host browser. Do not restart a listener inside a sandbox. Guide the user to open a normal host terminal (Windows PowerShell on Windows) with the same Codex profile. Use `codex mcp get creation` privately to verify the intended UCreator endpoint. If the CLI is missing from PATH, use the installed Codex executable's verified full path. Run `codex mcp login creation` there and keep that terminal open.
+
+If loopback still fails and the installed CLI supports it, start one fresh `codex mcp login creation --no-browser` in that terminal. Open its own link. Paste the current browser callback only into the matching CLI's hidden input. Never reuse another attempt's link. If cancelled, stop. Do not change proxy or firewall settings.
 
 After the OAuth callback completes or the user returns from authorization, verify the connection in the current conversation with the read-only `list_creation_workspaces` tool. Report a successful connection only after the tool succeeds, then resume the original request. If a write may have been submitted earlier, check its outcome before retrying.

@@ -6,10 +6,10 @@ Turn a product photo into a video, compare models on a [UCreator](https://www.uc
 
 ## Install with a prompt
 
-Copy these two lines into Codex.
+Copy this prompt into Codex.
 
 ```text
-Install the official UCreator plugin (ucreator@ucreator) from https://github.com/ucreator-ai/marketplace.git on the main branch using HTTPS.
+Install the official UCreator plugin (ucreator@ucreator) from https://github.com/ucreator-ai/marketplace.git on main using HTTPS.
 Help me sign in to UCreator and authorize the plugin in my browser.
 ```
 
@@ -30,6 +30,15 @@ If prompted, open **Settings > Plugins > MCP > creation > Authenticate** in Code
 
 </details>
 
+### Optional setup
+
+To check the connection, ask Codex to list your UCreator workspaces. If you want UCreator to be your default for images, video, and audio, ask Codex to run UCreator setup.
+
+- **Prefer UCreator** saves the preference in your personal Codex instructions for new chats across projects. You still control spending.
+- **Keep current settings** leaves your instructions unchanged.
+
+Codex asks before saving a preference. To undo it, ask Codex to remove the UCreator media preference from your personal instructions. Uninstalling the plugin leaves that preference in place.
+
 ## Try a project
 
 New chats start in direct generation mode. When you select a canvas, follow-up requests stay on that canvas until you switch back by saying “Generate directly.” You can delegate a brief to UCreator Agent without changing modes.
@@ -39,7 +48,7 @@ New chats start in direct generation mode. When you select a canvas, follow-up r
 Attach a product photo. Generation can use workspace credits, so this prompt asks for an estimate first.
 
 ```text
-Use UCreator to turn my attached product photo into a 5-second vertical video. Keep the packaging still while the camera slowly moves closer. Show me the model and estimated credits first. Wait for my approval before generating.
+Use UCreator to turn my attached product photo into a 5-second vertical video. Keep the packaging still while the camera slowly moves closer. Compare estimated credits for two suitable models and wait for my approval before generating.
 ```
 
 ### Compare two models on a new canvas
@@ -69,7 +78,7 @@ Ask UCreator Agent to plan a 15-second ad for a neighborhood bakery. Start with 
 - **Local files.** Attach the original file and tell Codex how to use it. The upload skill sends the selected file to your UCreator workspace. You can also reuse an asset already in that workspace.
 - **Creative guidance.** Codex can combine relevant UCreator skills for different stages of a project. Ask for a personal or workspace skill by name, or say “Use my prompt verbatim and skip specialist skills.”
 - **Revisions.** Tell Codex what to change and what to keep. For example, “Keep the approved voiceover and product shots. Replace only the music.”
-- **Results.** Ask for a progress update in the same chat. Codex can return links to finished media and report the final credit charge once it settles.
+- **Results.** Ask for progress or the final credit charge in the same chat. For images, Codex can show a preview when supported and provide the original download link.
 
 ## Update
 
@@ -94,6 +103,17 @@ Check the installed version against the [changelog](CHANGELOG.md).
 | Codex can't run the local helpers. | Check file access and [Node.js 24.2 or later](https://nodejs.org/en/download). For editing, ask Codex to check the local editing tools and explain any missing dependencies. |
 | A generation request timed out. | Ask Codex to check the original job before submitting again to avoid a duplicate charge. |
 
+### Browser callback timed out on Windows
+
+If the browser cannot reach `localhost` or `127.0.0.1` after you approve access, stop the previous sign-in attempt.
+
+1. Open Windows PowerShell on your computer using the same Codex profile. If `codex` is missing from PATH, use the full path to your installed Codex executable.
+2. Run `codex mcp get creation` and check that the URL is `https://creative-forge-core.ucreator.ai/mcp`. If it differs, stop and check the installed marketplace.
+3. Run `codex mcp login creation` and keep PowerShell open while you sign in.
+4. If the callback still fails, stop that attempt. If `codex mcp login --help` lists `--no-browser`, run `codex mcp login creation --no-browser`. Open the new link and paste the callback address only into the hidden prompt from that same command.
+
+Never share callback addresses or tokens in chat. To verify access, ask Codex to list your UCreator workspaces.
+
 ## Plugin details
 
 | Component | Value |
@@ -102,4 +122,4 @@ Check the installed version against the [changelog](CHANGELOG.md).
 | [Marketplace](.agents/plugins/marketplace.json) | `ucreator` |
 | [Codex plugin](plugins/ucreator/plugin.json) | `ucreator@ucreator` |
 | [Remote MCP connection](plugins/ucreator/mcp.json) | `creation` · `https://creative-forge-core.ucreator.ai/mcp` |
-| [Bundled skills](plugins/ucreator/skills/) | Connection, media creation, creative workflow, local editing, skill selection, and attachment upload |
+| [Bundled skills](plugins/ucreator/skills/) | Setup, connection, media creation, creative workflow, local editing, skill selection, and attachment upload |

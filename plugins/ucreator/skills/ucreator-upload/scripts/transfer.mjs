@@ -1,3 +1,4 @@
+import { readReceipt } from "./receipt.mjs";
 import { openAsBlob } from "node:fs";
 import { stat } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
@@ -101,12 +102,7 @@ async function main() {
     let result;
     if (mode === "describe") result = await describe(file);
     else {
-      let receipt = "";
-      for await (const chunk of process.stdin.setEncoding("utf8")) {
-        receipt += chunk;
-        if (receipt.length > 16384) throw new Error("Invalid transfer receipt.");
-      }
-      result = await transfer(file, JSON.parse(receipt));
+      result = await transfer(file, await readReceipt(16384));
     }
     console.log(JSON.stringify(result));
   } catch (error) {

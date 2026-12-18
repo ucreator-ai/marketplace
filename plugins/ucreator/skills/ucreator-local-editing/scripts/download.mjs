@@ -1,3 +1,4 @@
+import { readReceipt } from "../../ucreator-upload/scripts/receipt.mjs";
 import { randomUUID, createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { rm, statfs } from "node:fs/promises";
@@ -50,10 +51,5 @@ export async function download(receipt, destination, send = fetch) {
 
 if (import.meta.main) await cli(async () => {
   check(process.argv.length === 3, "Pass one new destination and supply the original receipt on stdin.");
-  let raw = "";
-  for await (const chunk of process.stdin.setEncoding("utf8")) {
-    raw += chunk;
-    check(raw.length <= 32768, "Pass only original URL and verification metadata.");
-  }
-  return download(JSON.parse(raw), process.argv[2]);
+  return download(await readReceipt(32768), process.argv[2]);
 });

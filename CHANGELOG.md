@@ -2,6 +2,26 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.6.8 — 2026-12-18
+
+### Added
+
+- Choose whether Codex should prefer UCreator for new media requests across projects. Setup asks before changing your personal instructions. You can remove the preference at any time.
+- Compare estimated credits for compatible models before generating. A quote alone never starts a job.
+- View image previews in chat when Codex supports them. The original download link stays available if the preview fails.
+
+### Changed
+
+- Model suggestions now account for the requested operation, available references, and budget. If you name a specific model, Codex checks that choice first.
+- Codex reassesses relevant creative skills for each new request and keeps approved details through revisions.
+- UCreator can distinguish similarly named assets using their creation dates, sizes, and file types. If the choice is still unclear, Codex asks which one to use.
+
+### Fixed
+
+- Improved recovery instructions when a browser cannot complete sign-in on Windows.
+- Made uploads, original downloads, and previews more reliable when a terminal keeps the input stream open.
+- Aligned credit estimates for supported Kling video and Mureka music requests with the generation settings.
+
 ## 0.6.2 — 2026-12-16
 
 ### Added
