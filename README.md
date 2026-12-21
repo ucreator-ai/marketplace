@@ -67,6 +67,14 @@ Open my Coffee Launch canvas in UCreator. Join the three clips labeled Wide, Pou
 
 For a private local edit, say “Save the result on my computer only. Do not upload it.”
 
+### Keep the generated video and restore the original sound
+
+If you used a reference clip to guide a remake, you can reuse just its soundtrack. In the same chat, try this after you receive the generated video.
+
+```text
+Keep every frame of the generated video. Replace only its audio with the soundtrack from my reference clip. If the lengths differ, ask me how to handle the mismatch. Save the final MP4 locally and share the file link.
+```
+
 ### Delegate a brief to UCreator Agent
 
 ```text
@@ -76,9 +84,10 @@ Ask UCreator Agent to plan a 15-second ad for a neighborhood bakery. Start with 
 ## References and creative skills
 
 - **Local files.** Attach the original file and tell Codex how to use it. The upload skill sends the selected file to your UCreator workspace. You can also reuse an asset already in that workspace.
+- **Reference clips.** Tell Codex which clips guide the look or motion and which belong in the final edit. For example, “Use this clip only for camera movement. Leave its footage and audio out of the cut.”
 - **Creative guidance.** Codex can combine relevant UCreator skills for different stages of a project. Ask for a personal or workspace skill by name, or say “Use my prompt verbatim and skip specialist skills.”
 - **Revisions.** Tell Codex what to change and what to keep. For example, “Keep the approved voiceover and product shots. Replace only the music.”
-- **Results.** Ask for progress or the final credit charge in the same chat. For images, Codex can show a preview when supported and provide the original download link.
+- **Results.** Ask for progress or the final credit charge in the same chat. Codex can show image previews and play finished videos in chat when supported. It keeps a link to the original file. For inline playback, Codex may download the final video to your computer if allowed. Say “Links only” to skip the preview and playback download.
 
 ## Update
 
@@ -101,6 +110,7 @@ Check the installed version against the [changelog](CHANGELOG.md).
 | The wrong workspace appears. | Ask Codex to list your workspaces. Choose one by name before uploading or generating. Existing jobs stay in their original workspace. |
 | An attachment won't upload. | Choose a nonempty original file. Convert AVIF images to PNG or JPEG. If the upload destination fails validation, ask Codex to request a new upload session. |
 | Codex can't run the local helpers. | Check file access and [Node.js 24.2 or later](https://nodejs.org/en/download). For editing, ask Codex to check the local editing tools and explain any missing dependencies. |
+| A video does not play in chat. | Open the final file link. You can ask Codex to retry playback without generating another video. |
 | A generation request timed out. | Ask Codex to check the original job before submitting again to avoid a duplicate charge. |
 
 ### Browser callback timed out on Windows

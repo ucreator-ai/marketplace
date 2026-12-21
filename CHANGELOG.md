@@ -2,6 +2,23 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.6.10 — 2026-12-21
+
+Changes since 0.6.8.
+
+### Added
+
+- Codex can show finished videos in chat alongside the original file link when playback is supported. Ask for links only to skip playback.
+
+### Changed
+
+- For remakes, Codex checks the subject and action at key moments when it can inspect the footage. It flags visible mismatches and tells you what it could not verify.
+- Editing instructions now distinguish clips used for visual guidance from footage approved for the final cut. You can restore the audio from a reference clip while keeping the generated visuals.
+
+### Fixed
+
+- Canvas generation now uses the latest quote for the selected node and keeps its submission details together. If submission status is unclear, Codex checks the original request before retrying.
+
 ## 0.6.8 — 2026-12-18
 
 ### Added

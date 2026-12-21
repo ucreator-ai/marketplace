@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ucreator",
-  "version": "0.6.8",
+  "version": "0.6.10",
   "description": "Generate media, edit clips locally, work on a UCreator canvas, or delegate to UCreator Agent.",
   "extensions": {
     "com.openai": {
