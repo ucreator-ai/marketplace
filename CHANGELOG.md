@@ -2,6 +2,25 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.7.2 — 2026-12-22
+
+### Added
+
+- UCreator now supports Claude Code alongside Codex. Install the plugin for each app from this marketplace and authorize each connection separately.
+- The [Codex guide](docs/codex.md) and [Claude Code guide](docs/claude.md) cover installation, updates, sign-in, and a read-only workspace check.
+- Check available credits before generating. If the selected workspace lacks credits, you can choose another workspace before starting a new job.
+
+### Changed
+
+- UCreator now loads creative and model selection guidance on demand. Update the plugin to use the new workflow.
+- Use local editing to trim and combine clips. You can keep the finished file on your computer or return it to the original canvas.
+- Claude Code keeps your media preference in the current conversation. Codex can save it across projects with your permission.
+
+### Fixed
+
+- When a submission is interrupted, the plugin checks the original job in its workspace before retrying.
+- Local edits keep track of multiple source clips through retries and use the finished cut for playback when supported.
+
 ## 0.6.10 — 2026-12-21
 
 Changes since 0.6.8.

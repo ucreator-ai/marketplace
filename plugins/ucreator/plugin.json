@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ucreator",
-  "version": "0.6.10",
+  "version": "0.7.2",
   "description": "Generate media, edit clips locally, work on a UCreator canvas, or delegate to UCreator Agent.",
   "extensions": {
     "com.openai": {
@@ -9,7 +9,7 @@
       "interface": {
         "displayName": "UCreator",
         "shortDescription": "Create with UCreator",
-        "longDescription": "Generate images, videos, and audio directly in Codex with UCreator. Start with a brief or reference, get model suggestions for your workspace and budget, and carry approved details through revisions. Receive finished media links in chat. Create a new UCreator canvas or open an existing one to edit nodes, compare models, or export a timeline. Let Codex edit footage with local tools and check the finished cut. Keep a local copy and return the finished cut to the active canvas unless you ask for local delivery only. Your generation mode stays active until you switch. You can also ask Codex to delegate a brief to UCreator Agent.",
+        "longDescription": "Generate images, videos, and audio directly in Codex with UCreator. Start with a brief or reference, get model suggestions for your workspace and budget, and carry approved details through revisions. Receive finished media links in chat. Create a new UCreator canvas or open an existing one to edit nodes and compare models. Let Codex edit footage with local tools and check the finished cut. Keep a local copy and return the finished cut to the active canvas unless you ask for local delivery only. Your generation mode stays active until you switch. You can also ask Codex to delegate a brief to UCreator Agent.",
         "category": "Creativity",
         "developerName": "xiaosuai",
         "capabilities": [

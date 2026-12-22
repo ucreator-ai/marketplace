@@ -22,3 +22,5 @@ The check requires measurable stream durations. It decodes the file, checks each
 Technical checks cannot verify source choices. Check the actual track selections and review key cuts against the selected originals and generated shots where available. If an excluded source was cut in, correct it and recheck before delivery or upload. For remakes, distinguish footage edited in from similarities already in the model output. Disclose any unchecked or mismatched result.
 
 On failure, diagnose the edit, correct the command and verify a new output. Do not relax targets, disguise a missing segment with filler, or upload failed output. If blocked, keep local work and report the specific issue. Report only checks actually performed.
+
+After each successful MP4 export, use the [final reply](../SKILL.md) preview and file link for the exact cut you just verified, even for local-only revisions, unless the user requested links only.

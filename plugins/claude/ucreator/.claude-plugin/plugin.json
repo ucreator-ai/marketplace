@@ -1,0 +1,8 @@
+{
+  "name": "ucreator",
+  "version": "0.7.2",
+  "description": "Generate media, edit clips locally, work on a UCreator canvas, or delegate to UCreator Agent.",
+  "author": {
+    "name": "xiaosuai"
+  }
+}

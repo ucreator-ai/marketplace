@@ -10,6 +10,16 @@ function id(input) {
   return input;
 }
 
+function sources(refs = []) {
+  check(Array.isArray(refs) && refs.length <= 50, "Check Canvas sources.");
+  const values = refs.map(ref => {
+    const nodeId = id(ref?.nodeId);
+    if (ref.resultId == null && ref.outputId == null) return { nodeId };
+    return { nodeId, resultId: id(ref.resultId), outputId: id(ref.outputId) };
+  });
+  return [...new Set(values.map(value => JSON.stringify(value)))].sort().map(value => JSON.parse(value));
+}
+
 // Only persist operation identifiers and verified media facts. Never store the original upload receipt.
 export async function delivery(project, action, data = {}) {
   const plan = JSON.parse(await readFile(project, "utf8"));
@@ -18,6 +28,7 @@ export async function delivery(project, action, data = {}) {
   check(target && target !== "local", "Local-only edit. Do not upload or change a Canvas.");
   const workspaceId = id(target.workspaceId);
   const canvasId = id(target.canvasId);
+  const sourceReferences = sources(target.sourceReferences);
   const path = output + ".delivery.json";
   check((await stat(output)).size <= maxBytes, "Output exceeds the workspace upload limit. Keep the local copy.");
   const sha256 = await digest(output);
@@ -29,12 +40,15 @@ export async function delivery(project, action, data = {}) {
     if (action === "begin") {
       check(sha256 === data.sha256, "Use the verified render fingerprint.");
       state = { workspaceId, canvasId, sha256, stage: "allocating" };
+      if (sourceReferences.length) state.sourceReferences = sourceReferences;
       await writeFile(path, JSON.stringify(state), { mode: 0o600, flag: "wx" });
       return state;
     }
     state = JSON.parse(await readFile(path, "utf8"));
     check(state.workspaceId === workspaceId && state.canvasId === canvasId && state.sha256 === sha256,
       "The file or original target changed. Do not reuse this delivery.");
+    check(JSON.stringify(state.sourceReferences ?? []) === JSON.stringify(sourceReferences),
+      "The original Canvas sources changed. Check the delivery record.");
     if (action === "status") return state;
     if (action === "allocated" && state.stage === "allocating") {
       check(data.workspaceId === workspaceId, "Wrong upload workspace.");
@@ -56,11 +70,13 @@ export async function delivery(project, action, data = {}) {
       state.nodeId ??= randomUUID();
       state.edit = { workspaceId, canvasId, operationId: randomUUID(), expectedRevision: data.revision,
         operations: [{ op: "create_asset", id: state.nodeId, name: basename(output), assetId: state.assetId,
-          x: data.x, y: data.y }] };
+          ...(sourceReferences.length ? { sourceReferences } : {}), x: data.x, y: data.y }] };
       state.stage = "placing";
     } else if (action === "verify" && state.stage === "placing") {
       check(data.workspaceId === workspaceId && data.canvasId === canvasId
         && data.nodeId === state.nodeId && data.assetId === state.assetId, "The Canvas node does not match this delivery.");
+      check(JSON.stringify(sources(data.sourceReferences)) === JSON.stringify(sourceReferences),
+        "Read back the original Canvas sources before confirming delivery.");
       state.stage = "verified";
     } else {
       check(false, "Check delivery status before retrying this step.");

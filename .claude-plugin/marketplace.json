@@ -1,0 +1,16 @@
+{
+  "name": "ucreator",
+  "owner": {
+    "name": "xiaosuai"
+  },
+  "metadata": {
+    "description": "Generate media, edit clips locally, work on a UCreator canvas, or delegate to UCreator Agent."
+  },
+  "plugins": [
+    {
+      "name": "ucreator",
+      "source": "./plugins/claude/ucreator",
+      "description": "Generate media, edit clips locally, work on a UCreator canvas, or delegate to UCreator Agent."
+    }
+  ]
+}
