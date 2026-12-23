@@ -25,6 +25,8 @@ For planning only, use authorized read-only lookups to identify exact originals,
 - For remote media pipe a minimal JSON object with `contentUrl` (the original URL), optional positive `sizeBytes` and known `sha256` as one compact JSON line via stdin to `node scripts/download.mjs <new-local-path>`. Prefer a private pipe. For a terminal wait for the private input prompt first. Keep signed URLs out of command arguments, files, user replies and logs. Use unique filenames. On expiry re-read that exact original once. Stop if access remains denied.
 - For local files use the original directly. An explicit local-only request permits reading the selected cloud sources but never uploading the user's inputs or finished file.
 
+Before rendering, honor the user's title. Otherwise name the file in the user's language with the operation and actual subject, e.g. "Trimmed · Vertical Product Demo", "Merged · Coffee Ad", "Subtitled · Product Overview", "New Soundtrack · Shoe Ad" or "Edited · Product Demo V2". Derive the subject from the brief or verified source titles. Avoid stacked prefixes, use an operation alone only if the subject is unknown. Use a new safe filename with the real extension and never overwrite an existing file. For Canvas returns put the title without extension in delivery.displayName.
+
 For local returns including retouched images, preserve actual source nodes in delivery.sourceReferences. Verify the returned asset and its sourceReferences on the original Canvas. Do not create execution edges.
 
 ## Final reply

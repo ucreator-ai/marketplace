@@ -24,15 +24,25 @@ You'll need Git, a UCreator account, and a client with plugin support. No GitHub
 
 Approve only a connection you initiated. Check the account and requested access in your browser. To verify access without spending credits, ask **Use UCreator to list my workspaces.** If you use both clients, connect each separately.
 
-Codex can offer to save a media preference with your permission. In Claude Code, the preference lasts only for the current conversation. Neither choice authorizes spending.
+## Choose a workspace
+
+Ask **Which workspace am I using, and how many credits are available?** If you belong to several workspaces, you can switch for one request or save a default across both apps.
+
+- “Use Studio for this request only.”
+- “Make Studio my default workspace for future chats.”
+- “Clear my saved workspace preference.”
+
+Replace *Studio* with your workspace name. Switching leaves existing jobs, files and canvases in their original workspace.
+
+Your preferred media tool is a separate choice. Codex can remember it with your permission. Claude Code keeps it for the current conversation. Neither preference authorizes spending.
 
 ## Try a project
 
-- “Show my canvases in the current workspace and summarize the newest one without editing it.”
-- “Use this product photo to plan a five-second vertical ad. Show me the cost before generating anything.”
-- “Trim this local clip to eight seconds and save a new copy. Keep the original unchanged.”
+- “Estimate the credits for three product photos and a five-second video. Show me the total and flag anything you can’t price. Don’t generate yet.”
+- “Open my Coffee Launch canvas and summarize the shots by scene. Leave the canvas unchanged.”
+- “Trim the first version of this clip to eight seconds and save it to the same canvas as ‘Morning cut’. Leave the original unchanged.”
 
-Select a workspace before uploading or generating. Existing jobs stay in their original workspace. For local helpers, use [Node.js 24.2 or later](https://nodejs.org/en/download). Local video editing also needs FFmpeg and ffprobe.
+For local file helpers, use [Node.js 24.2 or later](https://nodejs.org/en/download). Local video editing also needs FFmpeg and ffprobe.
 
 ## Troubleshooting
 

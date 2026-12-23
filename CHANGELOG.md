@@ -2,6 +2,23 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.7.10 — 2026-12-23
+
+### Added
+
+- Save a default workspace for future chats in Codex and Claude Code, switch for a single request, or clear the saved choice.
+- Estimate credits for multiple generations before uploading files or starting a job. Incomplete estimates show a subtotal and identify missing prices.
+
+### Changed
+
+- When credits run low, review the balance and estimated cost in another workspace before deciding whether to switch.
+- Large canvas edits run in smaller batches. The plugin checks each save and skips edits already confirmed when resuming.
+
+### Fixed
+
+- Local edits retain the exact source version when you use an earlier canvas result.
+- A custom title for a finished edit keeps the file extension and leaves the local file path unchanged.
+
 ## 0.7.2 — 2026-12-22
 
 ### Added

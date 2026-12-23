@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
-import { basename, dirname, resolve } from "node:path";
+import { basename, dirname, extname, resolve } from "node:path";
 import { maxBytes } from "./download-config.mjs";
 import { stat } from "node:fs/promises";
 import { check, cli, digest } from "./media.mjs";
@@ -20,7 +20,22 @@ function sources(refs = []) {
   return [...new Set(values.map(value => JSON.stringify(value)))].sort().map(value => JSON.parse(value));
 }
 
-// Only persist operation identifiers and verified media facts. Never store the original upload receipt.
+function deliveryNames(output, title) {
+  if (title == null) return {};
+  check(typeof title === "string", "Provide a title for the finished edit.");
+  const ext = extname(output);
+  const trimmed = title.trim();
+  const displayName = ext && trimmed.toLowerCase().endsWith(ext.toLowerCase())
+    ? trimmed.slice(0, -ext.length).trim() : trimmed;
+  check(displayName.length > 0 && displayName.length <= 160 && !/[\\/\p{Cc}\p{Cf}]/u.test(displayName),
+    "Use a short title without paths or control characters.");
+  const safe = displayName.replace(/[<>:"|?*]/g, "_").replace(/[. ]+$/, "");
+  const uploadName = (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])([.]|$)/i.test(safe) ? "_" : "") + safe + ext;
+  check(safe && Buffer.byteLength(uploadName) <= 255, "Use a shorter file-safe title.");
+  return { displayName, uploadName };
+}
+
+// Persist the chosen title alongside operation identifiers and verified media facts. Never store the original upload receipt.
 export async function delivery(project, action, data = {}) {
   const plan = JSON.parse(await readFile(project, "utf8"));
   const output = resolve(dirname(project), plan.output);
@@ -29,6 +44,7 @@ export async function delivery(project, action, data = {}) {
   const workspaceId = id(target.workspaceId);
   const canvasId = id(target.canvasId);
   const sourceReferences = sources(target.sourceReferences);
+  const names = deliveryNames(output, target.displayName);
   const path = output + ".delivery.json";
   check((await stat(output)).size <= maxBytes, "Output exceeds the workspace upload limit. Keep the local copy.");
   const sha256 = await digest(output);
@@ -39,7 +55,7 @@ export async function delivery(project, action, data = {}) {
     let state;
     if (action === "begin") {
       check(sha256 === data.sha256, "Use the verified render fingerprint.");
-      state = { workspaceId, canvasId, sha256, stage: "allocating" };
+      state = { workspaceId, canvasId, sha256, ...names, stage: "allocating" };
       if (sourceReferences.length) state.sourceReferences = sourceReferences;
       await writeFile(path, JSON.stringify(state), { mode: 0o600, flag: "wx" });
       return state;
@@ -49,6 +65,8 @@ export async function delivery(project, action, data = {}) {
       "The file or original target changed. Do not reuse this delivery.");
     check(JSON.stringify(state.sourceReferences ?? []) === JSON.stringify(sourceReferences),
       "The original Canvas sources changed. Check the delivery record.");
+    check(state.displayName === names.displayName && state.uploadName === names.uploadName,
+      "The delivery title changed. Resume with the original title.");
     if (action === "status") return state;
     if (action === "allocated" && state.stage === "allocating") {
       check(data.workspaceId === workspaceId, "Wrong upload workspace.");
@@ -69,7 +87,7 @@ export async function delivery(project, action, data = {}) {
         "Read the changed Canvas and confirm the previous node is absent.");
       state.nodeId ??= randomUUID();
       state.edit = { workspaceId, canvasId, operationId: randomUUID(), expectedRevision: data.revision,
-        operations: [{ op: "create_asset", id: state.nodeId, name: basename(output), assetId: state.assetId,
+        operations: [{ op: "create_asset", id: state.nodeId, name: state.displayName ?? basename(output), assetId: state.assetId,
           ...(sourceReferences.length ? { sourceReferences } : {}), x: data.x, y: data.y }] };
       state.stage = "placing";
     } else if (action === "verify" && state.stage === "placing") {
