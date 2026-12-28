@@ -52,7 +52,7 @@ In the final reply, including a turn ending in a question, state the facts and c
 
 ## Direct generation
 
-1. Use `ucreator-upload` for selected local files. Pass ordered ready asset IDs in `references` with the model's `port` names where needed. Resolve ambiguous roles.
+1. Use `ucreator-upload` for selected local files. For direct references use either a ready `assetId` or the exact `resultId` + `outputId` pair from your own completed `get_media_generation` in this workspace. Never pass an outputId as an assetId. Keep order and model ports (e.g. `first_frame`) identical for estimate, quote and start. Reuse the selected original without downloading, uploading or saving to the library. Ask if the output or role is ambiguous. Requote on change.
 2. Call `prepare_media_generation` unless this job already has a valid, unused quote for the chosen model and identical inputs. For a user cap, set `maxCredits` within the remaining allowance for this job.
 3. Call `start_media_generation` with the same inputs and returned `submissionToken`, `inputFingerprint` and `quoteFingerprint`. Include `estimatedCredits` and `pricingRevisionId` when present. Track with `get_media_generation` using the original workspace, token and quote fingerprint.
 

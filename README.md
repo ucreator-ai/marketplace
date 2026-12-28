@@ -1,6 +1,6 @@
 # UCreator for Codex and Claude Code
 
-Create images, videos and audio, work on a [UCreator](https://www.ucreator.ai/) canvas, or edit local footage. Install the plugin for your current app. Both use the same UCreator account and workspace permissions.
+Create images, videos and audio, work on a [UCreator](https://www.ucreator.ai/) canvas, or edit local footage. Use the plugin for your app or [connect another client over MCP](#connect-other-clients-over-mcp). Sign in with your UCreator account to access your workspaces.
 
 ## Install with a prompt
 
@@ -20,6 +20,20 @@ Read https://github.com/ucreator-ai/marketplace/blob/main/docs/claude.md and ins
 
 You'll need Git, a UCreator account, and a client with plugin support. No GitHub account or SSH key is required. For manual installation or updates, follow the [Codex guide](docs/codex.md) or [Claude Code guide](docs/claude.md).
 
+## Connect other clients over MCP
+
+If your app supports remote MCP over Streamable HTTP, OAuth dynamic client registration and a local browser callback, you can connect without installing a plugin.
+
+If your app can add a server from chat, paste this prompt.
+
+```text
+Connect UCreator at https://creative-forge-core.ucreator.ai/mcp using Streamable HTTP. Guide me through OAuth sign-in, then list my workspaces without starting a generation.
+```
+
+For manual setup, open your app’s MCP settings and add a remote server named **UCreator**. Choose **Streamable HTTP**, enter `https://creative-forge-core.ucreator.ai/mcp` and select **OAuth**. Reuse an existing connection if you already have one.
+
+Direct connections provide the tools your client discovers. File transfers and inline previews depend on the app. For the bundled upload and local editing tools, use the Codex or Claude Code plugin.
+
 ## Connect and verify
 
 Approve only a connection you initiated. Check the account and requested access in your browser. To verify access without spending credits, ask **Use UCreator to list my workspaces.** If you use both clients, connect each separately.
@@ -37,6 +51,8 @@ Replace *Studio* with your workspace name. Switching leaves existing jobs, files
 Your preferred media tool is a separate choice. Codex can remember it with your permission. Claude Code keeps it for the current conversation. Neither preference authorizes spending.
 
 ## Try a project
+
+- “Use the second image you just generated as the first frame of a five-second video. Show me the estimated cost before you start.”
 
 - “Estimate the credits for three product photos and a five-second video. Show me the total and flag anything you can’t price. Don’t generate yet.”
 - “Open my Coffee Launch canvas and summarize the shots by scene. Leave the canvas unchanged.”

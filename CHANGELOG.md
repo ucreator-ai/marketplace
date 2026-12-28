@@ -2,6 +2,21 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.7.12 — 2026-12-28
+
+### Added
+
+- Reuse a specific image or clip from a completed direct generation in the same workspace. For example, use a generated image as the first frame of a video without downloading and uploading it again.
+- The [MCP setup guide](README.md#connect-other-clients-over-mcp) explains how to connect other compatible apps and verify access without spending credits.
+
+### Changed
+
+- In Claude Desktop, the plugin now uses the app’s built-in viewer for images and finished videos when available. You can still ask for links only.
+
+### Fixed
+
+- Media downloads now create missing output folders in both plugins. Existing files stay intact.
+
 ## 0.7.10 — 2026-12-23
 
 ### Added

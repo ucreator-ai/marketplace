@@ -1,7 +1,7 @@
 import { readReceipt } from "../../ucreator-upload/scripts/receipt.mjs";
 import { randomUUID, createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { rm, statfs } from "node:fs/promises";
+import { mkdir, rm, statfs } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { uploadHosts } from "../../ucreator-upload/scripts/upload-config.mjs";
@@ -15,7 +15,9 @@ export async function download(receipt, destination, send = fetch) {
     "Invalid original URL. Request the same media again in its workspace.");
   const output = resolve(destination);
   const temp = output + "." + randomUUID() + ".part";
-  const { bavail, bsize } = await statfs(dirname(output));
+  const folder = dirname(output);
+  await mkdir(folder, { recursive: true, mode: 0o700 });
+  const { bavail, bsize } = await statfs(folder);
   const limit = Math.min(bavail * bsize, maxBytes);
   const size = receipt.sizeBytes;
   check(size == null || Number.isSafeInteger(size) && size > 0 && size <= limit, "Invalid size or insufficient disk space.");
