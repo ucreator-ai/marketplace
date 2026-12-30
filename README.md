@@ -52,13 +52,25 @@ Your preferred media tool is a separate choice. Codex can remember it with your 
 
 ## Try a project
 
-- “Use the second image you just generated as the first frame of a five-second video. Show me the estimated cost before you start.”
-
-- “Estimate the credits for three product photos and a five-second video. Show me the total and flag anything you can’t price. Don’t generate yet.”
+- “Estimate the credits for three product photos and a five-second video. Flag anything you can’t price and wait for my approval.”
+- “Show the coffee shots as group A and the tea shots as group B. Number the images in each group so I can pick one.”
+- “Use B2 as the first frame of a five-second video. Show me the estimated cost before you start.”
 - “Open my Coffee Launch canvas and summarize the shots by scene. Leave the canvas unchanged.”
-- “Trim the first version of this clip to eight seconds and save it to the same canvas as ‘Morning cut’. Leave the original unchanged.”
+- “Trim the first version of this clip to eight seconds. Save the requested cut as ‘Morning cut’ on the same canvas and keep the original intact.”
 
-For local file helpers, use [Node.js 24.2 or later](https://nodejs.org/en/download). Local video editing also needs FFmpeg and ffprobe.
+## Find and save your results
+
+When you request several images or videos, use the labels in the reply to pick a result. Labels stay with their original items even if another item finishes later. Clients that support inline previews can show images in a grid. Other clients can show a numbered list of links.
+
+The plugins try to save final images and videos locally when your app allows it. Ask for **links only** to skip downloads. If a download fails, ask UCreator to retrieve the same result again without generating a new one.
+
+If you receive an optional local edit, the reply identifies the requested result and the alternative separately. The alternative stays on your computer unless you ask to send it back to the canvas or let the assistant choose which version to return. Ask for **the original only** to skip alternatives.
+
+For local file helpers, use [Node.js 24.2 or later](https://nodejs.org/en/download). Saving an original image or video no longer requires ffprobe. Local video editing still needs FFmpeg and ffprobe.
+
+## Use desktop Skills
+
+For direct creation or canvas work, a compatible client can fetch a desktop Skill from UCreator when needed. Sign in with your UCreator account and use a client that supports sandboxed local execution. The plugin checks the selected version and files before making them available. Downloading a Skill does not run its scripts or grant permission to spend credits.
 
 ## Troubleshooting
 

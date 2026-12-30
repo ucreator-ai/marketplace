@@ -2,6 +2,23 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.8.4 — 2026-12-30
+
+### Added
+
+- Pick a result by label, such as A2 or B1, and reuse it in a follow-up request. Labels stay stable when jobs finish out of order.
+- Fetch desktop Skills on demand for direct creation and canvas work in compatible clients. Each transfer is tied to the local request and checks the workspace, Skill version and files.
+- Compare a requested result with a separately saved local edit when an alternative is available. The requested version stays intact.
+
+### Changed
+
+- Codex and Claude Code now try to save final images and videos locally by default. Ask for links only to skip downloads. Saving originals works without ffprobe.
+- Image comparisons use a grid where supported, with numbered links when inline previews are unavailable.
+
+### Fixed
+
+- The download helper checks the actual media format and rejects incomplete files and error pages. It keeps the original image bytes and uses the matching file extension.
+
 ## 0.7.12 — 2026-12-28
 
 ### Added

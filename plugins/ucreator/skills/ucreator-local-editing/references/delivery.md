@@ -1,6 +1,6 @@
 # Return a verified cut
 
-Only continue if Canvas return is intended and the user has not cancelled or switched to local-only. Check the original workspace, Canvas, write access and upload limits. Transfer only the finished output. Reuse the same output and delivery record for retries.
+Only continue if Canvas return is intended and the user has not cancelled or switched to local-only. Check the original workspace, Canvas, write access and upload limits. Transfer only the finished output. Before begin, verify the file is the requested cut or the version selected for return by the user or under explicit delegation. Never substitute an optional edit just because it is newer. Reuse the same output and delivery record for retries.
 
 Create a small UTF-8 delivery.json only for Canvas return, next to the verified output. Set output to its filename and delivery to the original workspaceId and canvasId. For example (replace both placeholders)
 
