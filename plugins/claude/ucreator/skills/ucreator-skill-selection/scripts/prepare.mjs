@@ -86,7 +86,7 @@ export async function init(workspaceId, skillId, version, parent = tmpdir()) {
     const verifier = randomBytes(32).toString("base64url");
     const state = { workspaceId, skillId, version, downloadUrl, verifier, expires: Date.now() + lifetime };
     await writeFile(join(directory, "state.json"), JSON.stringify(state), { flag: "wx", mode: 0o600 });
-    return { requestId, downloadChallenge: createHash("sha256").update(verifier).digest("base64url") };
+    return { requestId, downloadChallenge: createHash("sha256").update("v3." + verifier).digest("base64url") };
   } catch (error) {
     await discard(directory);
     throw error;
@@ -104,7 +104,7 @@ export async function claim(id, transferId, request = fetch, parent = tmpdir()) 
   await discard(directory);
   const { verifier, expires, ...receipt } = JSON.parse(raw);
   check(expires > Date.now() && /^[\w-]{43}$/.test(verifier) && /^[\w-]{43}$/.test(transferId));
-  return prepare({ ...receipt, ticket: "v2." + transferId + "." + verifier }, request, parent);
+  return prepare({ ...receipt, ticket: "v3." + transferId + "." + verifier }, request, parent);
 }
 
 // Never run or import downloaded code. Only a complete, verified directory is returned.
@@ -112,7 +112,8 @@ export async function prepare(receipt, request = fetch, parent = tmpdir()) {
   const url = await endpoint();
   const { workspaceId, skillId, version, ticket } = receipt;
   check(receipt.downloadUrl === url && uuid.test(workspaceId) && uuid.test(skillId));
-  check(Number.isSafeInteger(version) && version > 0 && /^(?:v2\.[\w-]{43}\.)?[\w-]{43}$/.test(ticket));
+  check(Number.isSafeInteger(version) && version > 0 && /^(?:v3\.[\w-]{43}\.)?[\w-]{43}$/.test(ticket));
+  const attachmentsOnly = ticket.startsWith("v3.");
   const response = await request(url, {
     method: "POST", redirect: "error", credentials: "omit", signal: AbortSignal.timeout(300_000),
     headers: { "X-UCreator-Skill-Ticket": ticket },
@@ -140,11 +141,13 @@ export async function prepare(receipt, request = fetch, parent = tmpdir()) {
         continue;
       } else {
         const key = safePath(data.path);
-        check(paths.size < 1000 && !paths.has(key) && (paths.size || data.path === "SKILL.md"));
+        check(paths.size < 1000 && !paths.has(key));
+        if (attachmentsOnly) check(key !== "skill.md");
+        else if (!paths.size) check(data.path === "SKILL.md");
         paths.add(key);
         remaining = data.sizeBytes;
         check(Number.isSafeInteger(remaining) && remaining >= 0 && (total += remaining) <= limit);
-        if (paths.size === 1) check(remaining > 0 && remaining <= 512 * 1024);
+        if (!attachmentsOnly && paths.size === 1) check(remaining > 0 && remaining <= 512 * 1024);
         digest = createHash("sha256");
         expected = data.sha256;
         const location = join(directory, data.path);
@@ -191,7 +194,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       console.log(JSON.stringify(await prepare(receipt)));
     }
   } catch {
-    console.error("Could not prepare this Skill. Check access and version before requesting a fresh transfer.");
+    console.error("Could not prepare this Skill. Check access, version and server support for v3 attachment transfers before retrying.");
     process.exitCode = 1;
   }
 }

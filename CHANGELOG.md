@@ -2,6 +2,18 @@
 
 This changelog tracks the UCreator plugin distributed through this GitHub marketplace. For setup and update instructions, see the [README](README.md).
 
+## 0.8.7 — 2026-12-31
+
+### Changed
+
+- Codex and Claude Code check the workspace Skill catalog again when you change the product, deliverable or creative stage, even in the same chat or canvas.
+- Desktop Skills can use the client's web tools for public research. When local execution needs attachments, the plugin fetches them without downloading a second copy of the Skill instructions.
+- If a request includes both a creative task and a request to export a platform Skill, the assistant can still complete the creative task while keeping the Skill private.
+
+### Fixed
+
+- The upload workflow now waits for a successful transfer and a matching asset ID before confirming each file. If only confirmation times out, the assistant retries that step with the same ID. This also applies to local edits sent back to a canvas.
+
 ## 0.8.4 — 2026-12-30
 
 ### Added

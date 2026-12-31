@@ -70,7 +70,9 @@ For local file helpers, use [Node.js 24.2 or later](https://nodejs.org/en/downlo
 
 ## Use desktop Skills
 
-For direct creation or canvas work, a compatible client can fetch a desktop Skill from UCreator when needed. Sign in with your UCreator account and use a client that supports sandboxed local execution. The plugin checks the selected version and files before making them available. Downloading a Skill does not run its scripts or grant permission to spend credits.
+When you switch products, change the deliverable or move from planning to production, the plugin checks which Skills are available in your workspace. For a small revision, it can keep using the same Skill.
+
+Compatible clients can use their own web tools for public research. If a Skill needs local files, the plugin requests them separately and checks the version and file contents before use. Local execution requires a sandbox. You can save the finished work, but you cannot export a platform Skill.
 
 ## Troubleshooting
 
@@ -80,6 +82,7 @@ For direct creation or canvas work, a compatible client can fetch a desktop Skil
 | Sign-in is required | In Codex, use Settings → Plugins → MCP → creation → Authenticate. In Claude Code, use `/mcp` and select `plugin:ucreator:creation`. |
 | The browser cannot return to the app | Stop the previous attempt. Use the same computer and profile as the terminal, then follow the callback steps in your client's guide. Never paste a callback URL or token into chat. |
 | A file will not upload | Choose a nonempty original. Convert AVIF to PNG or JPEG. For an invalid destination, request a new upload session. |
+| The upload is unconfirmed | Check the original transfer before starting another upload. If only the final confirmation timed out, retry that step with the same file ID. |
 | A request timed out | Check the original job before submitting again to avoid a duplicate charge. |
 
 Published by **xiaosuai**. The official service is `https://creative-forge-core.ucreator.ai/mcp`. See the [Codex manifest](plugins/ucreator/plugin.json) and [Claude Code manifest](plugins/claude/ucreator/.claude-plugin/plugin.json).
