@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "creation": {
+      "type": "http",
+      "url": "https://creative-forge-core.ucreator.ai/mcp"
+    }
+  }
+}
